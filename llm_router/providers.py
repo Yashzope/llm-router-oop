@@ -107,3 +107,32 @@ class OllamaProvider(BaseLLMProvider):
             output_tokens=output_tokens,
             cost_usd=0.0,
         )
+
+class LoggingMixin:
+    def generate(self, req: LLMRequest) -> LLMResponse:
+        print(f"[LOG] Sending prompt ({len(req.prompt)} chars) to {self.model}")
+        response = super().generate(req)
+        print(f"[LOG] Done | tokens={response.total_tokens} | cost=${response.cost_usd}")
+        return response
+
+
+class LoggedOpenAIProvider(LoggingMixin, OpenAIProvider):
+    pass
+
+
+class MockProvider:
+    provider_name = "mock"
+
+    def __init__(self, model: str = "mock-fast", response_text: str = "Mocked answer"):
+        self.model = model
+        self.response_text = response_text
+
+    def generate(self, req: LLMRequest) -> LLMResponse:
+        return LLMResponse(
+            provider=self.provider_name,
+            model=self.model,
+            text=self.response_text,
+            input_tokens=1,
+            output_tokens=2,
+            cost_usd=0.0,
+        )
