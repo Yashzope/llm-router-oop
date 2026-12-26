@@ -1,6 +1,6 @@
 # llm-router-oop
 
-A pure-Python simulation of a production LLM provider router and token budget tracker, built to practice core OOP design, exception handling, unit testing, and Git/GitHub CI workflows.
+A pure-Python simulation of a production LLM provider router and token budget tracker.
 
 ## Project Structure
 
